@@ -41,7 +41,7 @@ module MultiTenant
 
     def function(obj)
       visit obj.expressions
-      visit obj.alias
+      visit obj.alias if ActiveRecord.gem_version < Gem::Version.new('8.1')
       visit obj.distinct
     end
     alias visit_Arel_Nodes_Avg    function
@@ -54,12 +54,12 @@ module MultiTenant
       visit obj.name
       visit obj.expressions
       visit obj.distinct
-      visit obj.alias
+      visit obj.alias if ActiveRecord.gem_version < Gem::Version.new('8.1')
     end
 
     def visit_Arel_Nodes_Count(obj)
       visit obj.expressions
-      visit obj.alias
+      visit obj.alias if ActiveRecord.gem_version < Gem::Version.new('8.1')
       visit obj.distinct
     end
 
